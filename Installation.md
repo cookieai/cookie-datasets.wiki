@@ -38,7 +38,7 @@ Here's some help with installing Spark for development purposes.
 ### Mac OS X with Homebrew
 [Homebrew](http://brew.sh/) is a useful package manager for Mac OS X that simplifies the installation of command-line apps.   Best of all, it installs the app onto your system path.  
 
-Install Homebrew as instructed on its homepage, then install the `apache-spark` package:
+First, launch the Terminal app.  Install Homebrew as instructed on its homepage, then install the `apache-spark` package:
 ```
 $ brew install apache-spark
 ```
