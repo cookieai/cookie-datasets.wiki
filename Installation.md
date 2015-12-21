@@ -31,3 +31,29 @@ libraryDependencies += "ai.cookie" % "cookie-datasets_2.10" % "0.1.0"
 
 ## Spark Package
 _Coming Soon_
+
+## Appendix: Installing Apache Spark
+Here's some help with installing Spark for development purposes.
+
+### Mac OS X with Homebrew
+[Homebrew](http://brew.sh/) is a useful package manager for Mac OS X that simplifies the installation of command-line apps.   Best of all, it installs the app onto your system path.  
+
+Install Homebrew as instructed on its homepage, then install the `apache-spark` package:
+```
+$ brew install apache-spark
+```
+
+Observe that the spark-shell is now available on the command-line:
+```
+$ spark-shell --version
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 1.5.0
+      /_/
+                        
+Type --help for more information.
+```
+
+
