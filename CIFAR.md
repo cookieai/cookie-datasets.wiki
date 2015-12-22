@@ -11,7 +11,7 @@ The CIFAR reader is defined in the `ai.cookie.spark.sql.sources.cifar` package.
 | path      | An absolute (or relative) URI to a MNIST data file (in binary format).             |
 | format    | A enum value of 'CIFAR-10' or 'CIFAR-100', indicating the format of the data file. |
 
-### Columns
+### Schema
 _Note: the coarseLabel column is only available with the CIFAR-100 variant._
 
 | Column      | Description                                                   |
@@ -20,10 +20,10 @@ _Note: the coarseLabel column is only available with the CIFAR-100 variant._
 | coarseLabel | A nominal label indicating the coarse-grained image category. |
 | features    | A vector containing the raw image data.                       |
 
-### Feature Data
+#### Feature Data
 The feature data is encoded in a one-dimensional [Vector](http://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.mllib.linalg.Vector) for interoperability with Spark ML.   The underlying image data is 3-dimensional: 3 channels X 32 pixels (height) X 32 pixels (width).   The data is encoded as a raveled, row-major vector.
  
-### Metadata
+#### Metadata
 The `coarseLabel`, `label` and `features` columns contain relevant metadata, based on the CIFAR dataset definition.  See the walkthrough for details.
 
 ## Walkthrough
