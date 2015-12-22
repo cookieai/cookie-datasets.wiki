@@ -47,13 +47,13 @@ When the script completes, the shell stays running.   Press CTRL-D to quit.
 For Scala code, a convenient `read` method is provided:
 ```
 import ai.cookie.spark.sql.sources.cifar._
-val df1 = sqlContext.read.cifar("cifar-100-binary/train.bin", format = "CIFAR-100")
-df1.sample(false, 0.1).show()
+val df = sqlContext.read.cifar("cifar-100-binary/train.bin", format = "CIFAR-100")
+df.sample(false, 0.1).show()
 ```
 
 Which outputs:
 ```
-df1: org.apache.spark.sql.DataFrame = [coarseLabel: double, label: double, features: vector]
+df: org.apache.spark.sql.DataFrame = [coarseLabel: double, label: double, features: vector]
 +-----------+-----+--------------------+
 |coarseLabel|label|            features|
 +-----------+-----+--------------------+
@@ -81,11 +81,12 @@ The loaded DataFrame contains useful metadata for interoperability with Spark ML
 #### Labels
 The CIFAR dataset labels each example with a category such as airplane or automobile.   The labels are encoded as _nominal values_, meaning indices that refer to a lookup table.   Spark ML provides support for storing the lookup table as schema metadata.
 
-Given a CIFAR dataset (loaded as `df1` here), the lookup table may be obtained as follows:
+Given a CIFAR dataset (loaded as `df` here), the lookup table may be obtained as follows:
 ```
-scala> val labelAttrs = Attribute.fromStructField(df1.schema("label"))
-labelAttrs: org.apache.spark.ml.attribute.Attribute = {"vals":["apple","aquarium_fish","baby","bear","beaver","bed","bee","beetle","bicycle","bottle","bowl","boy","bridge",
-"bus","butterfly","camel","can","castle","caterpillar","cattle","chair","chimpanzee","clock","cloud","cockroach",
+scala> val labelAttrs = Attribute.fromStructField(df.schema("label"))
+labelAttrs: org.apache.spark.ml.attribute.Attribute = {"vals":["apple","aquarium_fish",
+"baby","bear","beaver","bed","bee","beetle","bicycle","bottle","bowl","boy","bridge",
+"bus","butterfly","camel","can","castle","caterpillar","cattle","chair","chimpanzee",
 ...
 ```
 
@@ -97,7 +98,7 @@ val pipe = new Pipeline().setStages(Array(
     new IndexToString().setInputCol("coarseLabel").setOutputCol("coarse"),
     new IndexToString().setInputCol("label").setOutputCol("fine")
   ))
-pipe.fit(df1).transform(df1).select("coarse", "fine", "features").sample(false, 0.1).show
+pipe.fit(df).transform(df).select("coarse", "fine", "features").sample(false, 0.1).show
 ```
 
 Which outputs:
@@ -132,13 +133,13 @@ pipe: org.apache.spark.ml.Pipeline = pipeline_a0dcb44439d9
 #### Features
 The features column has useful metadata too, conveying the number of dimensions to expect in the feature vectors:
 ```
-scala> val numDimensions = AttributeGroup.fromStructField(dfM.schema("features")).size
+scala> val numDimensions = AttributeGroup.fromStructField(df.schema("features")).size
 numDimensions: Int = 3072
 ```
 
 (Experimental) The features metadata also conveys details about the image shape (in row-major notation):
 ```
-scala> val imageShape = dfM.schema("features").metadata.getLongArray("shape")
+scala> val imageShape = df.schema("features").metadata.getLongArray("shape")
 imageShape: Array[Long] = Array(3, 32, 32)
 ```
 The above indicates that the shape is 3 channels X 32 height X 32 width.
