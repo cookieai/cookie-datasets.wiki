@@ -21,7 +21,7 @@ _Note: the coarseLabel column is only available with the CIFAR-100 variant._
 | features    | A vector containing the raw image data.                       |
 
 #### Feature Data
-The feature data is encoded in a one-dimensional [Vector](http://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.mllib.linalg.Vector) for interoperability with Spark ML.   The underlying image data is 3-dimensional: 3 channels X 32 pixels (height) X 32 pixels (width).   The data is encoded as a raveled, row-major vector.
+The feature data is encoded in a [Vector](http://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.mllib.linalg.Vector) for interoperability with Spark ML.   The underlying image data is 3-dimensional: 3 channels X 32 pixels (height) X 32 pixels (width).   The data is encoded as a raveled, row-major vector.
  
 #### Metadata
 The `coarseLabel`, `label` and `features` columns contain relevant metadata, based on the CIFAR dataset definition.  See the walkthrough for details.
