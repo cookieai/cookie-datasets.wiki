@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ **Developing** ▸ **Releasing**
+> [Wiki](Home) ▸ **Development** ▸ **Releasing**
 
 # Background
 
