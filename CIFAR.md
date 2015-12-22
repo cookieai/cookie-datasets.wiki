@@ -60,20 +60,7 @@ df1: org.apache.spark.sql.DataFrame = [coarseLabel: double, label: double, featu
 |        2.0| 70.0|[-108.0,-106.0,-1...|
 |        4.0| 51.0|[44.0,43.0,42.0,3...|
 |        4.0| 53.0|[122.0,-125.0,-10...|
-|       14.0| 35.0|[61.0,61.0,62.0,6...|
-|        0.0|  4.0|[71.0,77.0,83.0,8...|
-|       15.0| 29.0|[73.0,66.0,71.0,7...|
-|        3.0| 28.0|[-74.0,-70.0,-67....|
-|       16.0| 65.0|[46.0,49.0,51.0,8...|
-|       11.0| 31.0|[-66.0,-67.0,-65....|
-|       13.0| 79.0|[-124.0,127.0,125...|
-|       19.0| 81.0|[45.0,49.0,48.0,5...|
-|        8.0| 43.0|[95.0,101.0,111.0...|
-|       14.0| 46.0|[-1.0,-24.0,-53.0...|
-|       16.0| 80.0|[-47.0,-54.0,-52....|
-|       10.0| 49.0|[109.0,109.0,109....|
-|       13.0| 45.0|[-15.0,-18.0,-16....|
-|        2.0| 62.0|[114.0,113.0,115....|
+...
 |        5.0| 86.0|[55.0,54.0,55.0,5...|
 |       19.0| 81.0|[-75.0,-100.0,-11...|
 |        5.0| 40.0|[-1.0,-5.0,-4.0,-...|
@@ -97,11 +84,12 @@ The CIFAR dataset labels each example with a category such as airplane or automo
 Given a CIFAR dataset (loaded as `df1` here), the lookup table may be obtained as follows:
 ```
 scala> val labelAttrs = Attribute.fromStructField(df1.schema("label"))
-labelAttrs: org.apache.spark.ml.attribute.Attribute = {"vals":["apple","aquarium_fish","baby","bear","beaver","bed","bee","beetle","bicycle","bottle","bowl","boy","bridge","bus","butterfly","camel","can","castle","caterpillar","cattle","chair","chimpanzee","clock","cloud","cockroach","couch","crab","crocodile","cup","dinosaur","dolphin","elephant","flatfish","forest","fox","girl","hamster","house","kangaroo","keyboard","lamp","lawn_mower","leopard","lion","lizard","lobster","man","maple_tree","motorcycle","mountain","mouse","mushroom","oak_tree","orange","orchid","otter","palm_tree","pear","pickup_truck","pine_tree","plain","plate","poppy","porcupine","possum","rabbit","raccoon","ray","road","rocket","rose","sea","seal","shark","shrew","skunk","skyscraper","snail","snake","spider","squirrel"...
+labelAttrs: org.apache.spark.ml.attribute.Attribute = {"vals":["apple","aquarium_fish","baby","bear","beaver","bed","bee","beetle","bicycle","bottle","bowl","boy","bridge",
+"bus","butterfly","camel","can","castle","caterpillar","cattle","chair","chimpanzee","clock","cloud","cockroach",
+...
 ```
 
 The metadata may be used to render a more readable view of the data: 
-
 ```
 import org.apache.spark.ml.Pipeline
 import org.apache.spark.ml.feature.IndexToString
@@ -110,8 +98,8 @@ val pipe = new Pipeline().setStages(Array(
     new IndexToString().setInputCol("label").setOutputCol("fine")
   ))
 pipe.fit(df1).transform(df1).select("coarse", "fine", "features").sample(false, 0.1).show
-
 ```
+
 Which outputs:
 ```
 pipe: org.apache.spark.ml.Pipeline = pipeline_a0dcb44439d9
