@@ -6,10 +6,10 @@
 The CIFAR reader is defined in the `ai.cookie.spark.sql.sources.cifar` package.
 
 ### Parameters
-| Parameter | Description                                                                        |
-| --------- | ---------------------------------------------------------------------------------- |
-| path      | An absolute (or relative) URI to a MNIST data file (in binary format).             |
-| format    | A enum value of 'CIFAR-10' or 'CIFAR-100', indicating the format of the data file. |
+| Parameter | Description                                                                            |
+| --------- | -------------------------------------------------------------------------------------- |
+| path      | An absolute (or relative) URI to a CIFAR-10 or CIFAR-100 data file (in binary format). |
+| format    | A enum value of 'CIFAR-10' or 'CIFAR-100', indicating the format of the data file.     |
 
 ### Schema
 _Note: the coarseLabel column is only available with the CIFAR-100 variant._
