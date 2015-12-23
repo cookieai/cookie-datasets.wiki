@@ -37,11 +37,11 @@ The **sbt-sonatype** plugin automates the staging procedure that culminates in a
 The **sbt-pgp** plugin handles digital signing of the artifacts.
 
 # Procedure
-Here's the procedure to release cookie-datasets.
+Here's the procedure to release **cookie-datasets**.
 
 1. Ensure that the working directory is clean.   Subsequent tasks will fail otherwise.
 2. Execute `sbt release`.  
-  - Answer questions regarding the 'release' and 'next' version number.   Releases are of the form 'x.y.z', whereas next versions are of the form 'x.y-SNAPSHOT'.
+  - Answer questions regarding the 'release' and 'next' version number.   Releases are of the form `x.y.z`, whereas next versions are of the form `x.y-SNAPSHOT`.
   - The plugin will update the version number, build & test, sign & upload, then drive thru the remote staging procedure.
   - Finally the version will be updated to 'next'.
 3. Once the binary is on Maven Central (within a few minutes?), update the Spark Package.
