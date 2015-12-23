@@ -3,7 +3,13 @@
 ## Using the Data Reader
 
 ### Package
-The IRIS reader is defined in the `ai.cookie.spark.sql.sources.iris` package.
+The IRIS reader is defined in the [ai.cookie.spark.sql.sources.iris](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/iris/package.html) package.
+
+### Classes
+| Class | Description |
+| ----- | ----------- |
+| [DefaultSource](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/iris/DefaultSource.html) | The default Spark Data Source (parameters below). |
+| [IrisDataFrameReader](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/iris/package$$IrisDataFrameReader.html) | A convenience class providing a `read` function based on the default data source. |
 
 ### Parameters
 | Parameter | Description                                                                        |
