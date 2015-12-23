@@ -3,7 +3,13 @@
 ## Using the Data Reader
 
 ### Package
-The CIFAR reader is defined in the `ai.cookie.spark.sql.sources.cifar` package.
+The CIFAR reader is defined in the [ai.cookie.spark.sql.sources.cifar](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/cifar/package.html) package.
+
+### Classes
+| Class | Description |
+| ----- | ----------- |
+| [DefaultSource](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/cifar/DefaultSource.html) | The default Spark Data Source (parameters below). |
+| [CifarDataFrameReader](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/cifar/package$$CifarDataFrameReader.html) | A convenience class providing a `read` function based on the default data source. |
 
 ### Parameters
 | Parameter | Description                                                                            |
