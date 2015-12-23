@@ -35,6 +35,10 @@ The `label` and `features` columns contain relevant metadata, based on the MNIST
 _Coming soon_
 
 ```
+spark-shell --packages "ai.cookie:cookie-datasets_2.10:0.1.0"
+```
+
+```
 scala> import ai.cookie.spark.sql.sources.mnist._
 scala> val df = sqlContext.read.mnist("src/test/resources/t10k-images-idx3-ubyte", "src/test/resources/t10k-labels-idx1-ubyte")
 df: org.apache.spark.sql.DataFrame = [label: double, features: vector]
