@@ -35,13 +35,13 @@ The `label` and `features` columns contain relevant metadata, based on the MNIST
 | Column      | Description                                                                             |
 | ----------- | --------------------------------------------------------------------------------------- |
 | label       | None                                                                                    |
-| features    | (experimental) A metadata value named 'shape' (as Array[Long]) indicating the height x width of each image. |                                                             
+| features    | (experimental) A metadata value named 'shape' (as `Array[Long]`) indicating the height x width of each image. |                                                             
 
 ## Walkthrough
 _Coming soon_
 
 ```
-spark-shell --packages "ai.cookie:cookie-datasets_2.10:0.1.0"
+$ spark-shell --packages "ai.cookie:cookie-datasets_2.10:0.1.0"
 ```
 
 ```
