@@ -30,7 +30,7 @@ To publish to Maven Central, an account was provisioned by filing [OSSRH-18841](
 
 **sbt** itself handles the core publishing task of uploading artifacts to a staging area on Maven Central.    It is able to publish both snapshots and releases, depending on the current version number.
 
-The **sbt-release** plugin to manages the release process.  A key feature is automatic handling of the version number.  The concrete steps may be seen in [build.sbt](../blob/v0.1.0/build.sbt#L69).
+The **sbt-release** plugin manages the release process.  A key feature is automatic handling of the version number.  The concrete steps may be seen in [build.sbt](../blob/v0.1.0/build.sbt#L69).
 
 The **sbt-sonatype** plugin automates the staging procedure that culminates in a published release on Maven Central.
 
