@@ -3,9 +3,15 @@
 ## Using the Data Reader
 
 ### Package
-The MNIST reader is defined in the `ai.cookie.spark.sql.sources.mnist` package.
+The MNIST reader is defined in the [ai.cookie.spark.sql.sources.mnist](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/mnist/package.html) package.
 
-### Parameters
+### Classes
+| Class | Description |
+| ----- | ----------- |
+| [DefaultSource](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/mnist/DefaultSource.html) | The default Spark Data Source (parameters below). |
+| [MnistDataFrameReader](http://static.javadoc.io/ai.cookie/cookie-datasets_2.10/0.1.0/ai/cookie/spark/sql/sources/mnist/package$$MnistDataFrameReader.html) | A convenience class providing a `read` function based on the default data source. |
+
+### Data Source Parameters
 | Parameter | Description                                                                            |
 | --------- | -------------------------------------------------------------------------------------- |
 | labelsPath      | An absolute (or relative) URI to an MNIST labels data file (**binary** variant, e.g. t10k-labels-idx1-ubyte). |
