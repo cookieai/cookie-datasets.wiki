@@ -35,6 +35,34 @@ The `label` and `features` columns contain relevant metadata, based on the MNIST
 _Coming soon_
 
 ```
-import ai.cookie.spark.sql.sources.mnist._
-val df = sqlContext.read.mnist("t10k-images-idx3-ubyte", "t10k-labels-idx1-ubyte")
+scala> import ai.cookie.spark.sql.sources.mnist._
+scala> val df = sqlContext.read.mnist("src/test/resources/t10k-images-idx3-ubyte", "src/test/resources/t10k-labels-idx1-ubyte")
+df: org.apache.spark.sql.DataFrame = [label: double, features: vector]
+
+scala> df.show
++-----+--------------------+
+|label|            features|
++-----+--------------------+
+|  7.0|[0.0,0.0,0.0,0.0,...|
+|  2.0|[0.0,0.0,0.0,0.0,...|
+|  1.0|[0.0,0.0,0.0,0.0,...|
+|  0.0|[0.0,0.0,0.0,0.0,...|
+|  4.0|[0.0,0.0,0.0,0.0,...|
+|  1.0|[0.0,0.0,0.0,0.0,...|
+|  4.0|[0.0,0.0,0.0,0.0,...|
+|  9.0|[0.0,0.0,0.0,0.0,...|
+|  5.0|[0.0,0.0,0.0,0.0,...|
+|  9.0|[0.0,0.0,0.0,0.0,...|
+|  0.0|[0.0,0.0,0.0,0.0,...|
+|  6.0|[0.0,0.0,0.0,0.0,...|
+|  9.0|[0.0,0.0,0.0,0.0,...|
+|  0.0|[0.0,0.0,0.0,0.0,...|
+|  1.0|[0.0,0.0,0.0,0.0,...|
+|  5.0|[0.0,0.0,0.0,0.0,...|
+|  9.0|[0.0,0.0,0.0,0.0,...|
+|  7.0|[0.0,0.0,0.0,0.0,...|
+|  3.0|[0.0,0.0,0.0,0.0,...|
+|  4.0|[0.0,0.0,0.0,0.0,...|
++-----+--------------------+
+only showing top 20 rows
 ```
