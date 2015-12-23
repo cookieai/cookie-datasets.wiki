@@ -33,3 +33,8 @@ The `label` and `features` columns contain relevant metadata, based on the MNIST
 
 ## Walkthrough
 _Coming soon_
+
+```
+import ai.cookie.spark.sql.sources.mnist._
+val df = sqlContext.read.mnist("t10k-images-idx3-ubyte", "t10k-labels-idx1-ubyte")
+```
